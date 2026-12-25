@@ -191,7 +191,8 @@ def test_even_declared_runtime_cache_is_not_distributed(
     checkout: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
 ) -> None:
     write(checkout, name, "synthetic runtime state")
-    git(checkout, "add", name)
+    # The fixture must track this file even when a global Git ignore covers .ontology.
+    git(checkout, "add", "--force", "--", name)
     products = build(checkout, tmp_path / "output", monkeypatch)
     toolkit = entries(products[f"COMPASS-C_toolkit_v{builder.VERSION}.zip"])
     assert name not in toolkit

@@ -68,7 +68,7 @@ def result(function: Callable[..., dict[str, Any]], *args: Any, **kwargs: Any) -
                 "committed. This error does not grant retry permission."
             )
         return {"ok": False, "error": {"code": exc.code, "message": message}}
-    except (OSError, sqlite3.Error):
+    except OSError, sqlite3.Error:
         return {
             "ok": False,
             "error": {"code": "STORAGE_ERROR", "message": "Unable to access COMPASS-C notebook"},

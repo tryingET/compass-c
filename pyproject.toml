@@ -3,7 +3,7 @@ name = "compass-c"
 version = "0.6.0"
 description = "Computational decision support with bounded, revisable evidence records"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 license = { file = "LICENSE" }
 authors = [{ name = "tryingET" }]
 dependencies = []
@@ -13,9 +13,7 @@ classifiers = [
     "Environment :: Console",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 
 [project.urls]
@@ -39,7 +37,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.32.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build]
@@ -55,7 +53,7 @@ packages = ["src/compass_c"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py314"
 exclude = ["tools/rocs-cli"]
 # Exact bytes are pinned by the retained jury readback (evals/dspx-jury/subscription-result.json).
 extend-exclude = [
@@ -66,15 +64,21 @@ extend-exclude = [
     "scripts/compass_jury_live.py",
 ]
 
+[tool.ruff.format]
+# Historical input: keep linting it, but never rewrite the recorded study bytes.
+exclude = ["evals/dogfood/v4-lifecycle/run-1/skill-snapshot/scripts/compass.py"]
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
 # Repository-root helpers (install_skill, scripts.*) import under bare `pytest` too.
 pythonpath = ["."]
 
 [tool.uv]
+required-version = ">=0.12.0"
 # Project-level quarantine: uv.lock records its resolution options, so declaring the
 # quarantine here keeps the lock identical with or without a user-level
 # ~/.config/uv/uv.toml (engineering-core AK5775/AK5998).

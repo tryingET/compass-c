@@ -1,6 +1,6 @@
 """Real stdio transport checks: no model, network client, or mocked server.
 
-Run explicitly with ``uv run --frozen --extra dev --extra mcp pytest
+Run explicitly with ``uv run --locked --isolated --extra dev --extra mcp python -m pytest
  tests/test_mcp_live.py``. Without the optional SDK these tests are skipped.
 """
 

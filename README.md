@@ -77,6 +77,9 @@ host.
 
 ## Quick start
 
+The core, CLI, portable skill scripts and optional MCP adapter require Python 3.14 or newer.
+The Markdown guidance alone needs no interpreter.
+
 ```bash
 python -m pip install .
 
@@ -135,8 +138,12 @@ and [evaluation](docs/project/evaluation.md) for reporting paired host observati
 
 ## Validation and packaging
 
+Use Python 3.14.x, uv 0.12.17 and `just`. If your default uv differs, prefix each
+`just` command with `uvx --from uv==0.12.17`, for example `uvx --from uv==0.12.17 just ci`.
+The checks reject lock drift and uv configuration warnings without updating `uv.lock`.
+
 ```bash
-uv sync --extra dev
+just doctor
 just check
 just test
 just ci
@@ -160,14 +167,14 @@ and [product posture](docs/project/product_posture.md) for current proof gaps.
 Preview a first local installation:
 
 ```bash
-uv run python install_skill.py --dry-run
+uv run --locked python install_skill.py --dry-run
 ```
 
 After a public commit is verified, install that exact published skill:
 
 ```bash
 commit=$(git rev-parse HEAD)
-uv run python install_skill.py \
+uv run --locked python install_skill.py \
   --repository tryingET/compass-c \
   --commit "$commit"
 ```

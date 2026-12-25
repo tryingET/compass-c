@@ -7,7 +7,7 @@ description: >-
   Do not use for a decision brief (use compass), authoring or optimizing an Agent
   Skill as the primary deliverable (use agent-skill-engineer), paragraph reading,
   another repository, or fleet/template rollout.
-compatibility: COMPASS-C checkout; Python 3.11+, uv and just. Project discovery depends on host trust and loading settings.
+compatibility: COMPASS-C checkout; Python 3.14.x, uv 0.12.17 and just. Project discovery depends on host trust and loading settings.
 version: "0.1.0"
 owner: "COMPASS-C maintainers"
 last_verified: "2026-09-05"

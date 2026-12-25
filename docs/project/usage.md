@@ -7,7 +7,7 @@ type: "reference"
 
 # A decision that can change its mind
 
-The library and CLI run locally with Python 3.11+ and no runtime dependencies.
+The library and CLI run locally with Python 3.14+ and no runtime dependencies.
 No Agent Kernel database, model provider, external service or account is needed.
 Use the skill alone for transient reasoning; save a record only within the user's scope.
 

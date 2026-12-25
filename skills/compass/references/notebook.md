@@ -16,7 +16,7 @@ Store only necessary material. Do not imply that the host's conversation retenti
 is controlled by this skill.
 
 Find the real installed scripts/compass.py file, then invoke its absolute path with
-Python 3.11 or later. Use --help and command --help for the current argument schema.
+Python 3.14 or later. Use --help and command --help for the current argument schema.
 The package uses only the standard library. Do not install dependencies or activate
 MCP merely to perform a local calculation. Use argv lists rather than interpolating
 untrusted data into shell commands.

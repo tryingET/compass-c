@@ -9,6 +9,10 @@ type: "procedure"
 
 ## Standalone package
 
+Use Python 3.14 or newer for the toolkit, portable CLI and optional MCP server.
+If upgrading, recreate the virtual environment with that interpreter and update
+any MCP client configuration that still points to an older environment.
+
 Install the toolkit from a checkout with `python -m pip install .`, or install a
 verified built wheel. The core library and CLI use only Python's standard library.
 Agent Kernel, ROCS, Pi and other development coordination tools are not runtime
@@ -52,7 +56,7 @@ After publication:
 ```bash
 commit=$(git rev-parse HEAD)
 gh repo view tryingET/compass-c --json nameWithOwner,visibility,defaultBranchRef
-uv run python install_skill.py \
+uv run --locked python install_skill.py \
   --repository tryingET/compass-c \
   --commit "$commit" \
   --dry-run
@@ -66,7 +70,7 @@ default-branch head, and that each published `skills/compass/` blob matches the 
 A first installation refuses an existing destination:
 
 ```bash
-uv run python install_skill.py \
+uv run --locked python install_skill.py \
   --repository tryingET/compass-c \
   --commit "$commit"
 ```
@@ -77,7 +81,7 @@ The installer stages and executes the standalone calculator before moving the sk
 ## Managed replacement
 
 ```bash
-uv run python install_skill.py \
+uv run --locked python install_skill.py \
   --replace \
   --repository tryingET/compass-c \
   --commit "$commit" \

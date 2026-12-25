@@ -62,7 +62,7 @@ def _execution_override(criterion, trial):
                 and abs(value - expected) < 1e-8
             ):
                 return True
-        except (CompassError, KeyError, StopIteration, TypeError, OverflowError):
+        except CompassError, KeyError, StopIteration, TypeError, OverflowError:
             continue
     return False
 
@@ -215,7 +215,7 @@ def build_results(root, comparison, *, evidence_kind="host_observation"):
                 )
                 if payload["ok"]:
                     successes.append(tool["name"])
-            except (KeyError, ValueError, StopIteration):
+            except KeyError, ValueError, StopIteration:
                 continue
         captures.append(
             {

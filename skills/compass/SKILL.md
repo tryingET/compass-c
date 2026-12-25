@@ -10,7 +10,7 @@ description: >-
   summaries, artifact formatting, or an explicitly selected specialist
   workflow, keep that workflow as primary owner; contribute decision analysis
   only when requested. Exclude questions about the physical compass instrument.
-compatibility: Markdown guidance; optional Python 3.11+ standard-library CLI. Host discovery is provisional.
+compatibility: Markdown guidance; optional Python 3.14+ standard-library CLI. Host discovery is provisional.
 metadata:
   version: "0.6.0"
   evidence_status: "provisional-behavior; local-tools-tested"

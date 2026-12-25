@@ -295,7 +295,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except CompassError as exc:
         print(json.dumps({"ok": False, "error": {"code": exc.code, "message": str(exc)}}))
         return 2
-    except (sqlite3.Error, OSError):
+    except sqlite3.Error, OSError:
         print(
             json.dumps(
                 {
