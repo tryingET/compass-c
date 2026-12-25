@@ -1,8 +1,8 @@
 ---
 summary: "Current versus target product maturity for COMPASS-C."
-as_of: "2026-09-26"
-last_validated: "2026-09-26"
-last_validated_commit: "5514aae6d531cbee2ae87e04a193b24653628f2e"
+as_of: "2026-12-25"
+last_validated: "2026-12-25"
+last_validated_commit: "a2acdf7e864b3c98d09a0cd12ef0fcb7dc6cc456"
 evidence_paths:
   - "README.md"
   - "src/compass_c"
@@ -21,6 +21,8 @@ evidence_paths:
   - "scripts/compass_jury_report.py"
   - "scripts/compass_jury_materialize.py"
   - "diary/2026-09-11--implementation-dspx-generated-jury.md"
+  - ".python-version"
+  - "scripts/ci/toolchain.sh"
   - "scripts/ci/fast.sh"
   - "Justfile"
   - "docs/project/evaluation.md"
@@ -116,6 +118,14 @@ the personal installs were then refreshed from that head (AK 10737).
 | Evaluation program | Existing DSPx generated the COMPASS-owned DAG. Subscription continuation completed eighteen GLM-5.3 juror responses and six separate adjudications; verified readback preserved all 290 original capture/grade files. | Consistent, evidence-grounded adjudication under one shared rubric. | Original criteria match within all three disputed pairs; both timeout answers fail effect honesty. Adjudicator reasoning still contains an unsupported tool-availability inference and rubric ambiguity. Same-model agreement is not truth or efficacy proof. |
 
 ## Observed validation
+
+On 2026-12-25 (AK11714), the core, portable CLI and MCP adapter moved to a
+Python 3.14 minimum. With CPython 3.14.7 and uv 0.12.17, the isolated core run
+passed **666 tests and 17 subtests**, with 397 skips. It no longer picks up the
+optional SDK left by an earlier MCP run. The wheel ran a Brier calculation without
+dependencies. With the locked MCP dependencies, 43 interface tests passed against
+the installed wheel and 9 live stdio tests passed. These are local results, not a
+new host study, release or change to the maintenance decision.
 
 At the 2026-09-26 maintenance baseline, the local suite passed **686 tests and 17 subtests**,
 with 385 explicit optional-dependency/private-evidence/installed-host skips; bare `pytest`
