@@ -1,8 +1,8 @@
 ---
 summary: "Current versus target product maturity for COMPASS-C."
-as_of: "2026-12-25"
-last_validated: "2026-12-25"
-last_validated_commit: "a2acdf7e864b3c98d09a0cd12ef0fcb7dc6cc456"
+as_of: "2026-12-26"
+last_validated: "2026-12-26"
+last_validated_commit: "08d3cce1595daaab3b276445fb0658473a2bd0fb"
 evidence_paths:
   - "README.md"
   - "src/compass_c"
@@ -37,6 +37,7 @@ evidence_paths:
   - "docs/project/verified-publication.json"
   - "diary/2026-09-07--publication-v0.4.0-readback.md"
   - "release.json"
+  - "diary/2026-12-26--verification-release-trial.md"
   - "evals"
   - "docs/project/vision-validation.md"
   - "docs/project/usage.md"
@@ -105,19 +106,39 @@ the personal installs were then refreshed from that head (AK 10737).
 
 | Area | Current posture | Target posture | Remaining proof boundary |
 |---|---|---|---|
-| Standalone runtime | Standard-library core, dependency-free wheel execution, CLI and portable-script journey tests. Separate processes creating one notebook, revising one note or applying one event match the thread-level results (Linux). | Dependable local decision instrument. | Wider operating-system and long-lived deployment evidence. |
+| Standalone runtime | Standard-library core, dependency-free wheel execution, CLI and portable-script journey tests. Linux process tests have matched thread results for notebook creation, note revision and event application. One concurrent start failed to acquire a write lock (see below). | Dependable local decision instrument. | Wider operating-system and long-lived deployment evidence. |
 | Briefs and sensitivity | Provenance-preserving briefs, explicit reversal-condition notes, exact probability-path preference intervals and ties. | Inspectable decisions and decision-changing uncertainty. | Recorded claims, model adequacy and conditions still require judgment. |
 | Living records | Atomic sourced evidence batches, read-only previews, dependency invalidation, history and outcome review. Frozen schema-1/2 operations remain supported; experiment storage requires explicit schema-3 migration. | Reconsider decisions without rewriting history. | No background monitoring, automatic source verification or protected audit log. |
 | Coordinated decisions | Bounded feasible portfolios, exact shared capacity, dependency layers, exclusions, explicit deferral values and preserved stakeholder optima/disagreement. | Coordinate choices while retaining each owner's authority. | Additive caller-supplied values are assumptions; dependency layers do not schedule work or reserve resources. |
 | Experimental decisions | Frozen bounded plans, cold resume, identified observation preview/apply, exact prior/posterior history and atomic note invalidation across CLI, portable skill and MCP. Duplicate event retries do not incorporate evidence again; changed evidence makes the retained model historical. A frozen notebook written by v0.6.0 must stay readable, so unmigrated output changes fail the suite. | Identify decision-changing uncertainty and learn from informative observations. | One observation per plan; subsequent likelihoods and model adequacy remain caller-owned. Sources are unverified; the product does not execute experiments or detect relabeled duplicate evidence. Saved plans are capped at 1,000,000 JSON characters, below the bounds of `calculate experiment`, and every read recomputes them. |
 | Skill behavior | Prior diagnostic plus 96 fresh Pi/GLM-5.3-flash trials: native acquisition observed, 48 A/A then 48 A/B captures, all failures retained. | Reliable selection and improved decisions in target hosts. | Historical A/B rubric counts are 19/24 versus 20/24, p=1.0. Forensic review found inconsistent grading of both apparent improvements and shared unsafe timeout reasoning. These are not accepted quality measurements. |
-| Installation and archives | Declared-source archives, public-head-verified v0.6.0 skill install, disposable managed upgrade with runnable backup, Pi/Codex discovery and withdrawal; personal Codex calculator and no-tool canaries observed (AK9197). Personal installs refreshed on 2026-09-26 by managed replacement from verified head `0526f34` (AK 10672) and again from `0770f4e` after the maintenance pass (AK 10737), keeping backups. | Reproducible client-specific adoption and rollback. | ChatGPT browser plugin registration, installation and account-side readback remain external. Prompted read-only canaries do not prove spontaneous selection or write safety. |
+| Installation and archives | Declared-source archives, public-head-verified v0.6.0 skill install, disposable managed upgrade with runnable backup, Pi/Codex discovery and withdrawal; personal Codex calculator and no-tool canaries observed (AK9197). The latest authorized local refresh used `ea41540` (AK 11737). The [release trial](installation.md#try-v060-without-installing) uses the verified skill ZIP instead, with no installation or notebook. | Reproducible client-specific adoption and rollback. | ChatGPT browser plugin registration, installation and account-side readback remain external. Prompted read-only canaries do not prove spontaneous selection or write safety. |
 | MCP | SDK 2.1.1 pinned; seventeen tools; local wheel sessions and an actual GLM-driven Pi SDK workflow using six core operations observed. Missing-store errors now state their limited scope. Without `COMPASS_DB` the server uses `~/.compass/decisions.sqlite3`, unlike the CLI's working-directory default; both defaults are documented and pinned by tests. | Directly verified supported client paths. | Custom Pi integration is not default host/account installation. One of three targeted recovery probes still offered unsafe retry assurance; no unattended-write approval or shared-service readiness. |
 | First consumer | Three prospective saved-workflow runs with fresh preparer/resumer pairs. Two failed effort gates exposed guidance and capture friction; the third passed all eight unchanged criteria with eight product attempts and no failures. | Useful self-correction during this repository's own work. | Small author-visible local exercise; full audit output is lengthy and generic briefs can still flag missing narrative categories. Capture ergonomics do not establish product benefit. |
 | Repo skill adoption | Repo-owned maintainer guidance remains separate from standalone skill/plugin archives. | Recipient-owned improvement based on verified learning. | KES acceptance, controlled behavioral improvement and cross-repo adoption remain with their owners. |
 | Evaluation program | Existing DSPx generated the COMPASS-owned DAG. Subscription continuation completed eighteen GLM-5.3 juror responses and six separate adjudications; verified readback preserved all 290 original capture/grade files. | Consistent, evidence-grounded adjudication under one shared rubric. | Original criteria match within all three disputed pairs; both timeout answers fail effect honesty. Adjudicator reasoning still contains an unsupported tool-availability inference and rubric ambiguity. Same-model agreement is not truth or efficacy proof. |
 
 ## Observed validation
+
+On 2026-12-26 (AK 11821), the [no-install trial](../../diary/2026-12-26--verification-release-trial.md)
+ran the helper from the attested ZIP outside the checkout: version `0.6.0`, pair
+value `20.25` rounded, action permission `not_granted`. The ZIP remained readable
+after a one-bit change, but verification rejected it before extraction. Neither run used the
+installed CLI or created a notebook. One core run passed 668 tests and 17 subtests
+with 397 skips; all 9 live stdio tests passed. A repeat passed 667 tests but
+failed the eight-process notebook-start test: SQLite reported `database is
+locked` at `BEGIN IMMEDIATE`, before that worker's insert. All 20 fresh repeats
+of the unchanged test passed, including ID and integrity checks. The cause of
+the lock failure is unresolved; these results do not guarantee write availability.
+
+On 2026-12-25 (AK 11737), GitHub published the immutable
+[v0.6.0 release](https://github.com/tryingET/compass-c/releases/tag/v0.6.0)
+at `ea41540`. All six assets verified against GitHub's attestation. Separately,
+the owner authorized a one-time local refresh from that revision. Offline Pi,
+Claude Code and Codex profiles discovered the shared skill. The installed CLI
+and local MCP server ran, with 17 tools available over stdio. The Codex plugin
+was tested only in isolation. This did not reopen discretionary installations or
+establish better decisions.
 
 On 2026-12-25 (AK11714), the core, portable CLI and MCP adapter moved to a
 Python 3.14 minimum. With CPython 3.14.7 and uv 0.12.17, the isolated core run
@@ -221,6 +242,7 @@ review found cross-process budget-custody gaps. Exact archival source remains fo
 inspection. The original controller-serialized study stayed below its allowance; global
 budget enforcement was not proved and future live reuse needs execution-owner gates.
 
-This document is a maturity projection, not an execution queue. The source was
-published to the public default branch on 2026-09-26. No release tag, registry release,
-vendor-account installation, KES promotion or wider rollout is claimed. None becomes a COMPASS-C core runtime dependency.
+This document is a maturity projection, not an execution queue. The GitHub release
+is distinct from the moving public branch. No package registry release, vendor-account
+installation, KES promotion or wider rollout is claimed. None becomes a COMPASS-C
+core runtime dependency.
