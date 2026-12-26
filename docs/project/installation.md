@@ -7,6 +7,49 @@ type: "procedure"
 
 # Publication and installation are separate states
 
+## Try v0.6.0 without installing
+
+Use the [GitHub release](https://github.com/tryingET/compass-c/releases/tag/v0.6.0)
+from commit `ea41540a4d5f22bfc9fadb24a685773bc8242662`. Check the
+[license and provider rider](../../LICENSE) first. You need Bash, Python 3.14+
+(substitute your interpreter name if needed), and an authenticated GitHub CLI
+with `gh release verify-asset`. `mktemp` needs a writable `$TMPDIR` (or current
+directory if unset). No checkout, package install or agent host is needed.
+
+Run the whole block. It creates a fresh directory, downloads only the skill ZIP
+and checks its bytes against GitHub's release attestation **before** extraction.
+
+```bash
+bash <<'COMPASS'
+set -eu
+repo=github.com/tryingET/compass-c
+tag=v0.6.0
+asset=COMPASS_skill_v0.6.0.zip
+trial=$(mktemp -d "${TMPDIR:-$PWD}/compass-try.XXXXXXXX")
+cd "$trial"
+printf 'Trial directory: %s\n' "$PWD"
+gh release download "$tag" -R "$repo" -p "$asset"
+gh release verify-asset "$tag" "$asset" -R "$repo"
+python3.14 -I -B -S -m zipfile -e "$asset" unpacked
+helper=unpacked/compass/scripts/compass.py
+unset COMPASS_DB
+python3.14 -I -B -S "$helper" --version
+python3.14 -I -B -S "$helper" calculate bundle --parameters \
+  '{"test_accuracy":0.95,"test_cost":3,"gain":100,"loss":400}'
+test ! -e .compass
+COMPASS
+```
+
+Expect version `0.6.0`, then JSON with `ok: true`, `data.result.pair_value`
+rounding to `20.25` and `data.action_permission` set to `not_granted`. This is
+synthetic arithmetic, not evidence that the assumptions hold. No notebook is
+created. The ZIP and extracted files stay in the printed directory.
+
+A changed ZIP must stop at verification: no `unpacked/`, version or calculation.
+Do not bypass a failed check or substitute an installed `compass-c`. The
+[source installer](#public-repository-readback) below checks the current public
+branch head instead, which can move beyond the release.
+
 ## Standalone package
 
 Use Python 3.14 or newer for the toolkit, portable CLI and optional MCP server.

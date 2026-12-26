@@ -18,6 +18,10 @@ permission to spend, deploy, send, delete, or otherwise act outside the user's a
 
 ## Status
 
+[Release v0.6.0](https://github.com/tryingET/compass-c/releases/tag/v0.6.0)
+is available on GitHub. [Verify and try it without installing](docs/project/installation.md#try-v060-without-installing):
+one skill ZIP, one calculation, no checkout or notebook.
+
 Version **0.6.0** connects bounded experiment planning to saved models, cold resume,
 read-only observation previews, and atomic posterior updates with preserved history.
 It builds on portfolios, inspectable briefs, exact sensitivity, and evidence batches.
@@ -170,7 +174,9 @@ Preview a first local installation:
 uv run --locked python install_skill.py --dry-run
 ```
 
-After a public commit is verified, install that exact published skill:
+To install from source, check out the **current public default-branch head**.
+The installer verifies that commit and its skill files against GitHub. A release
+tag alone will not pass this check once the branch moves:
 
 ```bash
 commit=$(git rev-parse HEAD)

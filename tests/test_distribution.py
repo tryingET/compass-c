@@ -3,11 +3,13 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tomllib
 import zipfile
 from pathlib import Path
 
 import pytest
 
+from compass_c import VERSION
 from install_skill import file_map, install
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +25,28 @@ def run(*arguments: str) -> subprocess.CompletedProcess[str]:
         check=False,
         timeout=60,
     )
+
+
+def test_published_release_identity() -> None:
+    # Pin the verified release, not the moving checkout or a tag in a shallow clone.
+    record = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert record["publication_status"] == "github_release_published"
+    assert record["version"] == project["version"] == VERSION == "0.6.0"
+    assert record["repository"] == "tryingET/compass-c"
+    release = record["github_release"]
+    assert release["tag"] == f"v{VERSION}"
+    assert release["url"] == f"https://github.com/{record['repository']}/releases/tag/v{VERSION}"
+    assert release["immutable"] is True
+    assert release["published_at"] == "2026-12-25T20:47:15Z"
+    assert release["commit"] == "ea41540a4d5f22bfc9fadb24a685773bc8242662"
+
+
+def test_local_skill_installation_receipt() -> None:
+    # The installer follows the public branch head, independently of release tags.
+    record = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
+    assert record["skill_install_source_commit"] == "ea41540a4d5f22bfc9fadb24a685773bc8242662"
+    assert "AK 11737" in record["host_installation_evidence"]
 
 
 def test_generated_skill_is_current() -> None:

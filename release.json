@@ -15,11 +15,18 @@
     "path": "LICENSE"
   },
   "source_conversation": "https://chatgpt.com/share/6a9bcb2a-90dc-83eb-a629-34cae8f02623",
-  "publication_status": "source_published_not_released",
+  "publication_status": "github_release_published",
+  "github_release": {
+    "tag": "v0.6.0",
+    "url": "https://github.com/tryingET/compass-c/releases/tag/v0.6.0",
+    "commit": "ea41540a4d5f22bfc9fadb24a685773bc8242662",
+    "published_at": "2026-12-25T20:47:15Z",
+    "immutable": true
+  },
   "prior_verified_public_commit": "218d9f3df0cae6073f126b5d571452b2ad024be5",
-  "skill_install_source_commit": "0770f4e2a3ad1382455adf7ff841b952416c34ac",
-  "host_installation": "personal_local_installs_from_verified_public_head_account_installation_not_performed",
-  "host_installation_evidence": ["AK 9174", "AK 9182", "AK 9183", "AK 10672", "AK 10737"],
+  "skill_install_source_commit": "ea41540a4d5f22bfc9fadb24a685773bc8242662",
+  "host_installation": "personal_local_skill_cli_and_mcp_isolated_codex_plugin_only_no_account_installation",
+  "host_installation_evidence": ["AK 9174", "AK 9182", "AK 9183", "AK 10672", "AK 10737", "AK 11737"],
   "mcp_integration": "local_sdk_roundtrip_and_custom_pi_sdk_workflow_observed_vendor_hosts_unverified",
   "behavioral_evaluation": "local_diagnostics_only_glm_grades_invalidated_general_improvement_unestablished"
 }

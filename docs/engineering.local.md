@@ -71,7 +71,8 @@ its Justfile guidance:
   backend, without isolated dependency resolution. CI clears its own output;
   local `just build` must not erase unrelated files in `dist/`. Use a clean
   checkout for distribution checks. Relative README links serve the checkout;
-  PyPI rendering and trusted publishing are not part of this source-only workflow.
+  v0.6.0 shipped as a [GitHub release](https://github.com/tryingET/compass-c/releases/tag/v0.6.0).
+  PyPI rendering and trusted publishing are outside this workflow.
 - Lane metadata is checked separately with the pinned `engineering-core doctor`,
   not fetched by offline project checks. A lock check does not establish scanner
   coverage for vendored ROCS binaries; check provenance and hashes separately
